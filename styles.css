@@ -2884,10 +2884,6 @@ footer > span {
   background: var(--white);
   box-shadow: var(--shadow);
 }
-.featured-art-link {
-  display: block;
-  border-radius: calc(1rem - 2px) calc(1rem - 2px) 0 0;
-}
 .featured-art {
   display: block;
   width: 100%;
@@ -2953,6 +2949,9 @@ footer > span {
   margin: 0;
   font: 850 clamp(1.8rem, 5vw, 3.8rem)/1.02 var(--display);
   align-self: anchor-center;
+}
+.access-feature h2 em {
+  color: var(--blue);
 }
 .access-feature p {
   margin: 0 0 1.15rem;
