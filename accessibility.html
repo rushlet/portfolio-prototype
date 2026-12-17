@@ -39,60 +39,195 @@
       <section class="case-hero section-wrap">
         <a class="back-link" href="work.html">← Back to Work</a>
         <p class="eyebrow">ACCESSIBILITY</p>
-        <h1>Accessibility engineering at BBC News and Flourish</h1>
+        <h1>Inclusive web development</h1>
         <p class="case-deck">
-          At BBC News I gave readers control over animation in scrollytelling. At Flourish I led
-          accessibility fixes across the chart template library and coordinated the response to an
-          external audit across three codebases.
+          I believe that everybody should be able to access the web, no matter their device,
+          location or access needs. Designing with accessibility in mind is proven to make websites
+          better for everyone, and it's a fact often overlooked.
+        </p>
+        <br />
+        <p class="case-deck">
+          I became an accessibility champion at BBC News, advocating for how to make our complex
+          content available to as many people as possible. I learnt so much, gave talks internally
+          and externally and have shared what I've learnt with others. When I moved to Flourish, I
+          brought this skillset and worked with external auditors to improve the standards of the
+          templates we provided.
         </p>
       </section>
       <div class="case-body section-wrap">
         <section class="case-prose case-highlight">
-          <h2>BBC News motion controls</h2>
+          <h2>HTML-in-Canvas D3 demo</h2>
           <p>
-            As an accessibility champion in BBC News’s Visual and Data Journalism team, I introduced
-            a motion toggle when we started building stories that animated as readers scrolled.
-            Readers could switch off animation before it began. We first used the toggle on
-            <a href="case-study-pay-gap.html">Falling through the pay gap</a>. For
-            <a href="case-study-warmer.html">How much warmer is your city?</a>, we also made it
-            follow the reader’s reduced-motion setting.
+            When I opened the D3 demo on my mac, I thought it was broken and that actually D3 and
+            HTML-in-canvas didn't play well after all. But I realised that it was actually just some
+            styling issues, particularly for high-DPI displays. I wanted to open a quick PR to fix
+            those so that others didn't go away with the same wrong assumption.
           </p>
           <figure class="case-figure">
             <img
-              src="assets/bbc-motion-toggle.webp"
-              width="1200"
-              height="357"
-              alt="The BBC climate story shows an Animation on switch below the headline and before the interactive content."
+              src="assets/html-in-canvas/before.png"
+              alt="The charts are small and squished, with labels out of alignment and overlapping each other"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>The original screenshot of the demo</figcaption>
+          </figure>
+          <p>
+            One of the huge benefits of html-in-canvas is the improvement in accessibility it
+            unlocks. I thought this showcase page could be a great way to highlight some of the ways
+            people can make dataviz more inclusive and accessible, especially now it is so much
+            easier to do. I may have gotten a little too into this and carried away. But I know I
+            personally would use these demos as a jumping off point for my own code, and assume
+            others would too, so I thought showing D3 functionality and accessible charts would be
+            set a good precedent. It's not perfect and there are still a few more things I'd
+            improve, but should cover a lot of the bases. The changes I made included:
+          </p>
+          <ul>
+            <li>
+              <span class="bold">Make the charts more readable:</span> I improved label contrast on
+              bar and pie charts, moved crowded labels away from their wedges in the radial chart,
+              and added a legend and numbered axis to the grouped bar chart. I also stacked the
+              charts in a single column on mobile.
+            </li>
+            <li>
+              <span class="bold">Improve keyboard and screen reader experiences:</span> I made bars
+              and donut slices focusable graphics and gave them names that include their values. I
+              also made the radial chart announce each segment’s value alongside its name.
+            </li>
+            <li>
+              <span class="bold">Keep control of tooltips and motion:</span> Tooltips follow
+              keyboard focus, stay open while you move the pointer onto them, and close with Escape.
+              I added a visible focus outline in Windows High Contrast mode and skipped the opening
+              animation when reduced motion is enabled.
+            </li>
+            <li>
+              <span class="bold">Fallbacks for other browsers:</span> HTML-in-Canvas is currently
+              only available in Chrome. Previously in other browsers you would just see a blank box,
+              but now there i a message saying its unsupported and tables showing the chart data.
+            </li>
+          </ul>
+          <figure class="case-figure">
+            <img
+              src="assets/html-in-canvas/after.png"
+              alt="Screenshot of the demo after my changes, charts are full sized without overlapping."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>After the changes I made</figcaption>
+          </figure>
+          <p>
+            To see the full details and before & after comparisons, including screen reader demos
+            you can
+            <a href="https://github.com/GoogleChromeLabs/css-web-ui-demos/pull/116"
+              >see the merged PR</a
+            >
+          </p>
+        </section>
+        <section class="case-prose case-highlight">
+          <h2>BBC News motion controls</h2>
+          <img
+            class="case-figure"
+            src="assets/bbc-motion-toggle.webp"
+            alt="The BBC climate story shows an Animation on switch below the headline and before the interactive content."
+            loading="lazy"
+            decoding="async"
+          />
+          <p>
+            When I was working on the first scrollytelling article for BBC News, I was researching
+            some of the accessibility considerations and implications of motion. I came across this
+            article by Eileen Webb, which really opened my eyes to the lasting impact of motion on
+            the web on someone's day. As a result, I created a toggle to allow users to turn off
+            motion before it began. We first used the toggle on
+            <a href="case-study-pay-gap.html">Falling through the pay gap</a>.
+          </p>
+          <figure class="case-figure">
+            <img
+              src="assets/tweet_toggle_eileen-webb.png"
+              width="564"
+              height="539"
+              alt="Tweet showing Eileen Webb saying 'I FEEL SO LOVED' responding to my tweet about the toggle."
               loading="lazy"
               decoding="async"
             />
             <figcaption>
-              Readers could turn off animation before it began. The climate story also respected the
-              reader’s reduced-motion setting.
+              Positive reaction to using the toggle! That made it worth it to me 😊
+            </figcaption>
+          </figure>
+          <p>
+            We continued using scrollytelling articles, I standardardised the library into a
+            template for any dev in the team to spin up quickly, and as standard included the
+            toggle. For
+            <a href="case-study-warmer.html">How much warmer is your city?</a>, I updated the toggle
+            component to follow the reader’s reduced-motion setting. It would automatically set
+            motion to off if they had <span class="code">prefers-reduced-motion</span> active on
+            their device. This gave users a choice to turn it on if they wanted to see this article
+            in the full motion experience, without having to mess with their settings.
+          </p>
+          <figure class="case-figure">
+            <img
+              src="assets/tweet_toggle_jon-schwabish.png"
+              width="401"
+              height="497"
+              alt="Jon Schwabish sharing the toggle on Twitter, saying 'I love that they considered this'."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Jon Schwabish, data visualisation expert, sharing the toggle on Twitter. It was great
+              to see the positive reaction from the wider data viz community.
             </figcaption>
           </figure>
         </section>
-        <section class="case-prose">
+        <section class="case-prose case-highlight">
           <h2>Flourish from audit to release</h2>
           <p>
-            I owned the template remediation work and coordinated the response to the external audit
-            across three codebases. I organised and triaged the findings, documented core user flows
-            and prepared questions for a workshop with the auditor. That gave the teams a way to
-            work through barriers in the order people encountered them and turn the findings into
-            fixes.
+            At Flourish, we worked with Tetralogical to do an accessiblilty audit of our 10 most
+            popular templates and our marketing website ahead of the European Accessibilty Act. As
+            the subject matter expert on the team, I worked with our product manager and the
+            Tetralogical team. I organised and triaged the findings (which spanned three codebases),
+            documented core user flows, and discussed potential solutions for any particuarly gnarly
+            issues (accessible data viz can be complicated!). I then collated the results, and
+            organised over 100 Jira tickets, spanning three different codebases. I worked with the
+            marketing team and the platform developers to improve their understanding of
+            accessibility and the fixes required. I reviewed their work, and implemented some
+            critical fixes myself for the templates.
           </p>
           <p>
-            WCAG 2.1 AA guided the improvements ahead of the European Accessibility Act in 2025. My
-            direct engineering responsibility was the visualisation template library.
+            We did another audit the following year (2026) but this was not a direct comparison.
+            However, our updated Accessibility Conformance Report (ACR) showed four criteria moved
+            to 'Full Support' across the templates tested:
+          </p>
+          <ul>
+            <li>
+              Focus Order - focus now moves in a logical, meaningful sequence across visualizations
+            </li>
+            <li>
+              Focus Visible - focus indicators are no longer hidden behind tooltips or dialogs
+            </li>
+            <li>
+              Focus Not Obscured - focused components stay visible and aren't blocked by overlaid
+              content
+            </li>
+            <li>Link Purpose - links now have clear, distinguishable names in context</li>
+          </ul>
+          <p>
+            We also continued to make significant improvemtns to contrast, ARIA roles, and keyboard
+            operability across the more complex visualisations.
+          </p>
+          <p>
+            I was really proud to make an impact in this area and make these data visualisations
+            easier for real people to read. So many high-profile organisations use Flourish embeds,
+            from newsrooms to NGOs, and it’s really important that everyone can access the data
+            they’re talking about.
           </p>
         </section>
         <section class="case-prose case-highlight">
           <h2>Keyboard access to chart popups</h2>
           <p>
-            In hierarchy charts, a popup can contain the details a reader needs about a category. If
-            those details depend on hovering, a reader using a keyboard can miss them. I made the
-            popups reachable by keyboard and used visible focus to show which item the reader was
-            on.
+            I love poking around a chart to see what’s behind a number. In a Flourish treemap, the
+            tiles give you an idea of how big each category is, but you need the popup to get the
+            exact figure. I made those popups available from the keyboard and made sure you could
+            see which tile had focus as you moved around.
           </p>
           <figure class="case-figure">
             <img
@@ -104,7 +239,8 @@
               decoding="async"
             />
             <figcaption>
-              The popup shows the details associated with a data point. Screenshot from
+              UPDATE THIS TO TREE IMAGE A scatter plot shows how much detail can sit inside a single
+              popup. Screenshot from
               <a href="https://flourish.studio/blog/accessibility-improvements/"
                 >Flourish’s accessibility article</a
               >.
@@ -116,28 +252,126 @@
             >. Press Tab to reach a tile. The highlighted tile shows where you are.
           </p>
           <p>
-            I also worked on the card carousel’s roles and keyboard interaction so people could
-            identify the control and move through its cards.
+            A customer reported a related problem with Flourish’s Cards template. They opened a card
+            in a carousel and their screen reader went on to read the next card, even though the
+            first card’s popup was open. I changed the cards that opened popups to be announced as
+            buttons, with short names and a cue that they’d open a dialog. I also gave the dialogs
+            their own names, so readers could tell what they’d just opened.
           </p>
         </section>
-        <section class="case-prose">
+        <section class="case-prose case-highlight">
           <h2>Screen-reader access to charts and tables</h2>
           <p>
-            I improved chart data tables so readers could reach individual values and hear which
-            column was sorted and in which direction. In animated charts, live-region captions made
-            changes available as the view updated.
+            When you sort a table, a little arrow can tell you which column is sorted and which way.
+            At Flourish, I worked on making sure that information was announced by screen readers
+            too. I also made the pagination controls clearer and worked on how numbers were
+            formatted so they made sense when read aloud.
           </p>
           <p>
-            I also worked on formatting numbers in screen-reader labels so values were easier to
-            understand when spoken.
+            Flourish’s
+            <a href="https://public.flourish.studio/visualisation/490982/">Bar chart race</a>
+            posed a different problem. The captions change as the chart plays, and they can explain
+            what’s happening at a particular point in the story. I worked on using a live region so
+            screen readers could announce those captions as they appeared.
           </p>
+          <p>
+            On the BBC’s <a href="https://www.bbc.co.uk/news/health-59549800">NHS Tracker</a>, you
+            could enter your postcode to see how local services were doing. We used offscreen text
+            to put what the graphics showed into sentences. That meant a screen-reader user could
+            hear which service we were talking about, what the target was and whether it had been
+            met, all in one go.
+          </p>
+          <figure class="case-figure">
+            <img
+              src="assets/nhstracker-bbc.png"
+              width="400"
+              height="400"
+              alt="An earlier NHS Tracker shows that Greater Glasgow and Clyde missed its A&E, cancer care and planned care targets and met its mental health therapy target."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              An earlier edition of the NHS Tracker shows which targets local services hit or missed
+              after a postcode search.
+            </figcaption>
+          </figure>
         </section>
-        <section class="case-prose">
+        <section class="case-prose case-highlight">
           <h2>Tap alternatives to dragging</h2>
           <p>
-            A drag requires someone to hold contact while moving across the screen. I added tap
-            alternatives so touch users could complete the same action with a simpler gesture.
+            A before-and-after photo slider is a fun way to explore what’s changed, but dragging
+            means keeping your finger down while you move it. For Flourish’s
+            <a
+              href="https://helpcenter.flourish.studio/hc/en-us/articles/8761553867535-Photo-slider-an-overview"
+              >Photo Slider</a
+            >, I worked on a tap-to-position alternative. You can tap where you want the divider to
+            go and compare the photos from there.
           </p>
+          <p>
+            At BBC News, I led development of the
+            <a href="https://www.bbc.co.uk/news/world-46116262">Freedom Trash Can</a> for BBC 100
+            Women. Readers could throw away things they felt held women back, from high heels to a
+            frying pan. Dragging an object into a bin was the core concept, so I advocated for, and
+            implemented, alternatives for people using a keyboard or a screen reader.
+          </p>
+          <figure class="case-figure">
+            <img src="assets/trashcan-bbc.png" alt="ADD" loading="lazy" decoding="async" />
+            <figcaption>
+              The BBC 100 Women interactive invited readers to choose what they’d throw away.
+            </figcaption>
+          </figure>
+        </section>
+        <section class="case-prose case-highlight">
+          <h2>What if JavaScript doesn’t load?</h2>
+          <p>
+            At BBC News, we called the version you could still read without JavaScript
+            <em>core content</em>. What that looked like depended on the story. Sometimes it was
+            really basic text explaining the core concepts of the interactive. Sometimes we could
+            get pretty close to the interactive version.
+          </p>
+          <p>
+            For the <a href="case-study-poll-tracker.html">poll tracker</a>, I used Handlebars to
+            render the HTML from the polling data at build time. The auto deployer I created used
+            Puppeteer to capture the D3 chart at several sizes so we could serve an image that fit
+            the reader’s screen. We used a noscript tag to serve the fallback image for the
+            interactive, so readers saw the same figures even if the interactive chart couldn’t
+            load. We made sure to add descriptive text for screen reader users too.
+          </p>
+          <figure class="case-figure">
+            <img
+              src="assets/polltracker-large.png"
+              width="641"
+              height="562"
+              alt="The poll tracker shows party support estimates and a chart with trend lines and dots for individual polls."
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              The chart and the latest party support estimates were both available in the core
+              content version.
+            </figcaption>
+          </figure>
+          <p>
+            Green Diet, our
+            <a href="https://www.bbc.co.uk/news/science-environment-46459714"
+              >food carbon footprint calculator</a
+            >, was a different story. The result depended on what you ate and how often, so our
+            calculator <span class="italic">needed</span> JavaScript. We made a playful fallback
+            graphic for that spot on the page, keeping some of the character of the interactive.
+          </p>
+          <figure class="case-figure">
+            <img
+              src="assets/green_diet--fallback.png"
+              width="1122"
+              height="556"
+              alt="A sad milk carton lies in a puddle of spilled milk. The message reads, ‘Don’t cry because you can’t play with our interactive. Update your browser to have a go!’"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Green Diet’s fallback played on the saying about crying over spilled milk.
+            </figcaption>
+          </figure>
         </section>
         <section class="case-prose">
           <h2>Speaking and related work</h2>
